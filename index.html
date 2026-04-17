@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gymkhana | Real-Time Form Tracker</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- MediaPipe Pose and Camera JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+    
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Dashboard -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1><span>GYMKHANA</span></h1>
+            </div>
+            
+            <div class="exercise-selector">
+                <h3>Select Exercise</h3>
+                <button class="ex-btn active" data-exercise="squat">
+                    <span class="icon">🦵</span> Squats
+                </button>
+                <button class="ex-btn" data-exercise="bicep_curl">
+                    <span class="icon">💪</span> Bicep Curls
+                </button>
+                <button class="ex-btn" data-exercise="plank">
+                    <span class="icon">🧘</span> Planks
+                </button>
+                <button class="ex-btn" data-exercise="lunge">
+                    <span class="icon">🏃</span> Lunges
+                </button>
+            </div>
+
+            <div class="instructions-panel">
+                <h3>Instructions</h3>
+                <p id="ui-instructions">Stand facing the camera so your full body is visible. Lower your hips until your thighs are almost parallel to the floor, keeping your back straight and knees out.</p>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat-box">
+                    <span class="stat-label">Total Reps</span>
+                    <span class="stat-value" id="ui-reps">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Form Accuracy</span>
+                    <span class="stat-value" id="ui-accuracy">0%</span>
+                </div>
+            </div>
+
+            <button id="btn-start" class="btn-primary">START SET</button>
+            <button id="btn-stop" class="btn-secondary" style="display: none;">END SET</button>
+        </aside>
+
+        <!-- Main Display -->
+        <main class="main-display">
+            <!-- Loading overlay -->
+            <div id="loading-overlay" class="overlay active">
+                <div class="spinner"></div>
+                <p>Initializing Tracking Models...</p>
+            </div>
+
+            <!-- Video & Canvas overlay -->
+            <div class="video-container">
+                <video id="input_video" autoplay playsinline></video>
+                <canvas id="output_canvas"></canvas>
+                
+                <div class="status-badge" id="camera-status">Camera Off</div>
+            </div>
+
+            <!-- Realtime feedback banner -->
+            <div class="feedback-banner hidden" id="feedback-banner">
+                <span id="feedback-text">Good Form!</span>
+            </div>
+
+            <!-- Scorecard Overlay -->
+            <div class="scorecard-overlay hidden" id="scorecard">
+                <div class="scorecard-content glass-panel">
+                    <h2>Set Complete!</h2>
+                    <h1 class="final-score" id="score-val">85%</h1>
+                    <p>Form Accuracy</p>
+                    <div class="score-stats">
+                        <div class="score-stat">
+                            <span class="lbl">Reps</span>
+                            <span class="val" id="score-reps">12</span>
+                        </div>
+                        <div class="score-stat">
+                            <span class="lbl">Mistakes</span>
+                            <span class="val" id="score-mistakes">3</span>
+                        </div>
+                    </div>
+                    <ul class="mistake-list" id="score-mistake-list">
+                        <!-- Mistakes injected here -->
+                    </ul>
+                    <button id="btn-close-scorecard" class="btn-primary">Continue</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Application Logic Scripts -->
+    <script src="src/mathUtils.js"></script>
+    <script src="src/speech.js"></script>
+    <script src="src/renderer.js"></script>
+    <script src="src/exercises.js"></script>
+    <script src="src/mediapipeDetector.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
